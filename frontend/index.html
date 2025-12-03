@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Enterprise QR Code Generator with Dynamic Glass Design & Advanced Analytics">
+    <title>QR Studio Pro | Free Premium QR Generator</title>
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Apple Dynamic Island Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">
+            <i class="fas fa-qrcode"></i>
+            <span>QR Studio <strong>Pro</strong></span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active"><i class="fas fa-bolt"></i> Generate</a>
+            <a href="#history-section"><i class="fas fa-history"></i> History</a>
+            <a href="#templates-section"><i class="fas fa-th-large"></i> Templates</a>
+            <a href="#batch-section"><i class="fas fa-layer-group"></i> Batch</a>
+            <button class="btn-export" onclick="showExportOptions()">
+                <i class="fas fa-file-export"></i> Export
+            </button>
+        </div>
+        <button class="btn-export mobile-only" onclick="showExportOptions()">
+            <i class="fas fa-file-export"></i>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <h1 class="main-title">
+                <span class="gradient-text">Premium QR Codes</span>
+                <br>Completely Free
+            </h1>
+            <p class="subtitle">Generate stunning QR codes with enterprise features, dynamic glass design, and real-time analytics - no subscription required.</p>
+            
+            <div class="feature-badges">
+                <span class="badge"><i class="fas fa-infinity"></i> Unlimited Generations</span>
+                <span class="badge"><i class="fas fa-crown"></i> All Features Free</span>
+                <span class="badge"><i class="fas fa-shield-alt"></i> No Watermarks</span>
+                <span class="badge"><i class="fas fa-rocket"></i> High Resolution</span>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card" style="--i: 0">
+                    <div class="stat-number" id="total-generated">0</div>
+                    <div class="stat-label">Codes Generated</div>
+                </div>
+                <div class="stat-card" style="--i: 1">
+                    <div class="stat-number">4K</div>
+                    <div class="stat-label">Vector Quality</div>
+                </div>
+                <div class="stat-card" style="--i: 2">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Unlimited Scans</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="main-grid">
+            <!-- Left Panel -->
+            <div class="left-panel">
+                <div class="card">
+                    <h2><i class="fas fa-edit"></i> QR Content</h2>
+                    
+                    <div class="form-group delay-1">
+                        <label for="qr-type">QR Code Type</label>
+                        <select id="qr-type" class="form-control">
+                            <option value="url">Website URL</option>
+                            <option value="wifi">WiFi Network</option>
+                            <option value="text">Plain Text</option>
+                            <option value="email">Email Address</option>
+                            <option value="sms">SMS Message</option>
+                            <option value="vcard">Contact Card</option>
+                            <option value="event">Calendar Event</option>
+                            <option value="whatsapp">WhatsApp Message</option>
+                            <option value="telegram">Telegram</option>
+                            <option value="bitcoin">Bitcoin Address</option>
+                        </select>
+                    </div>
+
+                    <div id="content-area" class="form-group delay-2">
+                        <label for="qr-content">Content</label>
+                        <input type="text" id="qr-content" class="form-control" placeholder="https://www.example.com">
+                        <small class="hint" id="content-hint">Enter your content here</small>
+                    </div>
+
+                    <div id="wifi-settings" class="hidden">
+                        <div class="form-row">
+                            <div class="form-group delay-3">
+                                <label for="wifi-ssid">Network Name (SSID)</label>
+                                <input type="text" id="wifi-ssid" class="form-control" placeholder="MyWiFi">
+                            </div>
+                            <div class="form-group delay-4">
+                                <label for="wifi-password">Password</label>
+                                <input type="password" id="wifi-password" class="form-control" placeholder="********">
+                            </div>
+                        </div>
+                        <div class="form-group delay-5">
+                            <label for="wifi-encryption">Encryption</label>
+                            <select id="wifi-encryption" class="form-control">
+                                <option value="WPA">WPA/WPA2 (Most Common)</option>
+                                <option value="WEP">WEP</option>
+                                <option value="nopass">No Password</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="vcard-settings" class="hidden">
+                        <div class="form-group">
+                            <label for="vcard-name">Full Name</label>
+                            <input type="text" id="vcard-name" class="form-control" placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="vcard-phone">Phone Number</label>
+                            <input type="tel" id="vcard-phone" class="form-control" placeholder="+1234567890">
+                        </div>
+                        <div class="form-group">
+                            <label for="vcard-email">Email</label>
+                            <input type="email" id="vcard-email" class="form-control" placeholder="john@example.com">
+                        </div>
+                    </div>
+
+                    <div class="accordion">
+                        <div class="accordion-header">
+                            <span><i class="fas fa-sliders-h"></i> Advanced Settings</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="form-group">
+                                <label for="error-correction">Error Correction</label>
+                                <select id="error-correction" class="form-control">
+                                    <option value="H">High (30% - Best for Logos)</option>
+                                    <option value="Q">Quality (25%)</option>
+                                    <option value="M">Medium (15%)</option>
+                                    <option value="L">Low (7%)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="qr-size">Size (px)</label>
+                                <input type="range" id="qr-size" min="200" max="4000" value="1000" class="slider">
+                                <span class="slider-value">1000px</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="border-size">Border Width</label>
+                                <input type="range" id="border-size" min="0" max="20" value="4" class="slider">
+                                <span class="slider-value">4</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="qr-version">QR Version</label>
+                                <select id="qr-version" class="form-control">
+                                    <option value="1">Version 1 (21x21)</option>
+                                    <option value="2">Version 2 (25x25)</option>
+                                    <option value="3">Version 3 (29x29)</option>
+                                    <option value="4" selected>Version 4 (33x33)</option>
+                                    <option value="5">Version 5 (37x37)</option>
+                                    <option value="6">Version 6 (41x41)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="generate-btn" class="btn-primary btn-large delay-3">
+                            <i class="fas fa-magic"></i> Generate QR Code
+                        </button>
+                        <button id="generate-batch-btn" class="btn-secondary" onclick="openBatchGenerator()">
+                            <i class="fas fa-layer-group"></i> Batch Generate
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card" id="templates-section">
+                    <h2><i class="fas fa-th-large"></i> Quick Templates</h2>
+                    <div class="templates-grid" id="templates-grid">
+                        <!-- Templates will be loaded here -->
+                        <div class="loader"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-qrcode"></i> QR Scanner</h2>
+                    <div class="scanner-container">
+                        <div class="scanner-preview" id="scanner-preview">
+                            <i class="fas fa-camera"></i>
+                            <p>Click to scan QR code</p>
+                        </div>
+                        <input type="file" id="scanner-file" accept="image/*" hidden>
+                        <button class="btn-secondary" onclick="document.getElementById('scanner-file').click()">
+                            <i class="fas fa-upload"></i> Upload to Scan
+                        </button>
+                        <div class="scan-result hidden" id="scan-result"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="right-panel">
+                <div class="card">
+                    <h2><i class="fas fa-paint-brush"></i> Design Studio</h2>
+                    
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="colors">Colors</button>
+                        <button class="tab-btn" data-tab="pattern">Pattern</button>
+                        <button class="tab-btn" data-tab="logo">Logo</button>
+                        <button class="tab-btn" data-tab="effects">Effects</button>
+                        <button class="tab-btn" data-tab="frames">Frames</button>
+                    </div>
+
+                    <div class="tab-content active" id="colors-tab">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>QR Color</label>
+                                <input type="color" id="qr-color" value="#6366f1" class="color-picker">
+                            </div>
+                            <div class="form-group">
+                                <label>Background</label>
+                                <input type="color" id="bg-color" value="#0f172a" class="color-picker">
+                            </div>
+                        </div>
+                        
+                        <div class="color-presets">
+                            <h4>Gradient Presets</h4>
+                            <div class="preset-grid">
+                                <div class="preset gradient-preset" data-gradient="linear-gradient(135deg, #6366f1, #8b5cf6)">
+                                    <div class="preset-preview" style="background: linear-gradient(135deg, #6366f1, #8b5cf6)"></div>
+                                    <span>Purple Gradient</span>
+                                </div>
+                                <div class="preset gradient-preset" data-gradient="linear-gradient(135deg, #10b981, #06b6d4)">
+                                    <div class="preset-preview" style="background: linear-gradient(135deg, #10b981, #06b6d4)"></div>
+                                    <span>Teal Gradient</span>
+                                </div>
+                                <div class="preset gradient-preset" data-gradient="linear-gradient(135deg, #f59e0b, #ec4899)">
+                                    <div class="preset-preview" style="background: linear-gradient(135deg, #f59e0b, #ec4899)"></div>
+                                    <span>Sunset Gradient</span>
+                                </div>
+                                <div class="preset gradient-preset" data-gradient="linear-gradient(135deg, #3b82f6, #1d4ed8)">
+                                    <div class="preset-preview" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8)"></div>
+                                    <span>Blue Gradient</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="pattern-tab">
+                        <div class="form-group">
+                            <label for="pattern-style">Module Style</label>
+                            <select id="pattern-style" class="form-control">
+                                <option value="square">Square (Default)</option>
+                                <option value="rounded">Rounded</option>
+                                <option value="circle">Dots/Circle</option>
+                                <option value="gapped">Gapped</option>
+                                <option value="vertical">Vertical Bars</option>
+                                <option value="horizontal">Horizontal Bars</option>
+                                <option value="heart">Heart Shape</option>
+                                <option value="star">Star Shape</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="eye-style">Eye (Finder) Style</label>
+                            <select id="eye-style" class="form-control">
+                                <option value="square">Square</option>
+                                <option value="rounded">Rounded</option>
+                                <option value="circle">Circle</option>
+                                <option value="leaf">Leaf</option>
+                                <option value="diamond">Diamond</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="logo-tab">
+                        <div class="form-group">
+                            <label class="upload-area" id="logo-upload">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Upload Logo (PNG/JPG/SVG)</span>
+                                <input type="file" id="logo-file" accept="image/*" hidden>
+                            </label>
+                            <div class="logo-preview hidden" id="logo-preview"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Logo Size</label>
+                            <input type="range" id="logo-size" min="10" max="40" value="20" class="slider">
+                            <span class="slider-value">20%</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Logo Background</label>
+                            <input type="color" id="logo-bg-color" value="#ffffff" class="color-picker">
+                        </div>
+                        
+                        <button id="remove-logo" class="btn-secondary hidden">
+                            <i class="fas fa-trash"></i> Remove Logo
+                        </button>
+                    </div>
+
+                    <div class="tab-content" id="effects-tab">
+                        <div class="form-group">
+                            <label for="glow-effect">Glow Effect</label>
+                            <input type="range" id="glow-effect" min="0" max="30" value="0" class="slider">
+                            <span class="slider-value">0px</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="shadow-effect">Shadow Depth</label>
+                            <input type="range" id="shadow-effect" min="0" max="50" value="0" class="slider">
+                            <span class="slider-value">0px</span>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="gradient-effect">
+                                Gradient Fill
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="transparent-bg">
+                                Transparent Background
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="frames-tab">
+                        <div class="form-group">
+                            <label for="frame-style">Frame Style</label>
+                            <select id="frame-style" class="form-control">
+                                <option value="none">No Frame</option>
+                                <option value="simple">Simple Border</option>
+                                <option value="rounded">Rounded Frame</option>
+                                <option value="circle">Circular Frame</option>
+                                <option value="modern">Modern Design</option>
+                                <option value="ornate">Ornate Design</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="frame-text">Frame Text</label>
+                            <input type="text" id="frame-text" class="form-control" placeholder="Scan Me">
+                        </div>
+                        <div class="form-group">
+                            <label>Frame Color</label>
+                            <input type="color" id="frame-color" value="#6366f1" class="color-picker">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-eye"></i> Live Preview</h2>
+                    <div class="preview-container" id="preview-container">
+                        <div id="qr-preview" class="qr-placeholder">
+                            <i class="fas fa-qrcode" style="font-size: 4rem; color: #475569;"></i>
+                            <p style="margin-top: 1rem; color: #64748b;">Your QR code will appear here</p>
+                        </div>
+                        
+                        <div class="preview-controls hidden" id="preview-controls">
+                            <div class="download-options">
+                                <button class="download-btn" data-format="png" title="Download PNG">
+                                    <i class="fas fa-file-image"></i> PNG
+                                </button>
+                                <button class="download-btn" data-format="svg" title="Download SVG (Vector)">
+                                    <i class="fas fa-bezier-curve"></i> SVG
+                                </button>
+                                <button class="download-btn" data-format="pdf" title="Download PDF">
+                                    <i class="fas fa-file-pdf"></i> PDF
+                                </button>
+                                <button class="download-btn" data-format="eps" title="Download EPS">
+                                    <i class="fas fa-vector-square"></i> EPS
+                                </button>
+                            </div>
+                            <div class="share-options">
+                                <button class="share-btn" onclick="shareQRCode()">
+                                    <i class="fas fa-share-alt"></i> Share
+                                </button>
+                                <button class="copy-btn" onclick="copyQRCode()">
+                                    <i class="fas fa-copy"></i> Copy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-chart-pie"></i> Analytics Dashboard</h2>
+                    <div class="analytics-grid" id="analytics-grid">
+                        <!-- Analytics will be loaded here -->
+                        <div class="loader"></div>
+                    </div>
+                    <div class="analytics-chart">
+                        <canvas id="analytics-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Batch Generator Section -->
+        <section id="batch-section" class="section">
+            <h2><i class="fas fa-layer-group"></i> Batch QR Generator</h2>
+            <div class="batch-generator">
+                <div class="card">
+                    <div class="form-group">
+                        <label for="batch-data">Enter multiple URLs (one per line)</label>
+                        <textarea id="batch-data" class="form-control" rows="5" placeholder="https://example.com/page1
+https://example.com/page2
+https://example.com/page3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="batch-prefix">File Name Prefix</label>
+                            <input type="text" id="batch-prefix" class="form-control" placeholder="qr_code_">
+                        </div>
+                        <div class="form-group">
+                            <label for="batch-format">Format</label>
+                            <select id="batch-format" class="form-control">
+                                <option value="png">PNG</option>
+                                <option value="svg">SVG</option>
+                                <option value="pdf">PDF</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="generateBatch()">
+                            <i class="fas fa-cogs"></i> Generate Batch
+                        </button>
+                        <button class="btn-secondary" onclick="downloadBatchZip()">
+                            <i class="fas fa-file-archive"></i> Download ZIP
+                        </button>
+                    </div>
+                </div>
+                <div class="batch-preview" id="batch-preview">
+                    <!-- Batch preview will appear here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history-section" class="section">
+            <h2><i class="fas fa-clock"></i> Recent History</h2>
+            <div class="history-controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="history-search" placeholder="Search history..." class="form-control">
+                </div>
+                <button class="btn-secondary" onclick="clearHistory()">
+                    <i class="fas fa-trash"></i> Clear History
+                </button>
+                <button class="btn-secondary" onclick="exportHistory()">
+                    <i class="fas fa-download"></i> Export History
+                </button>
+            </div>
+            <div class="history-container" id="history-container">
+                <!-- History items will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Examples Section -->
+        <section class="section">
+            <h2><i class="fas fa-lightbulb"></i> Use Cases & Examples</h2>
+            <div class="examples-grid">
+                <div class="example-card">
+                    <div class="example-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>Business Cards</h3>
+                    <p>Create QR codes for digital business cards with contact information.</p>
+                </div>
+                <div class="example-card">
+                    <div class="example-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3>WiFi Sharing</h3>
+                    <p>Generate QR codes for easy WiFi network sharing with guests.</p>
+                </div>
+                <div class="example-card">
+                    <div class="example-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h3>Product Labels</h3>
+                    <p>Create QR codes for product packaging linking to manuals or reviews.</p>
+                </div>
+                <div class="example-card">
+                    <div class="example-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Event Tickets</h3>
+                    <p>Generate unique QR codes for event tickets and registrations.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>QR Studio Pro</h3>
+                    <p>Free enterprise-grade QR code generator with premium features.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-product-hunt"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Features</h3>
+                    <ul>
+                        <li><a href="#">Batch Generation</a></li>
+                        <li><a href="#">QR Scanner</a></li>
+                        <li><a href="#">Analytics</a></li>
+                        <li><a href="#">Templates</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">API</a></li>
+                        <li><a href="#">Examples</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Feedback</a></li>
+                        <li><a href="#">GitHub Issues</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom" style="flex-direction: column; gap: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                    <p>&copy; 2025 QR Studio Pro. All rights reserved. <span style="color: #10b981;">100% Free Forever</span></p>
+                    <div class="footer-links">
+                        <span><i class="fas fa-code"></i> Open Source</span>
+                        <span><i class="fas fa-heart"></i> Made with Love</span>
+                        <span><i class="fas fa-shield-alt"></i> Privacy Focused</span>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; width: 100%; color: #94a3b8; font-size: 0.95rem;">
+                    Built by Prajwal 
+                    <img src="https://i.gifer.com/7efs.gif" alt="heart gif" style="width: 20px; vertical-align: middle; margin: 0 5px; opacity: 0.9;">
+                    Powered by Innovation • No Ads • No Tracking
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Modal -->
+    <div id="loading-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="spinner"></div>
+            <p style="margin-top: 1.5rem; font-size: 1.1rem;">Generating high-resolution QR code...</p>
+            <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 0.5rem;">This may take a moment</p>
+        </div>
+    </div>
+
+    <!-- Export Options Modal -->
+    <div id="export-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 1rem;"><i class="fas fa-file-export"></i> Export Options</h2>
+            
+            <div style="display: grid; gap: 1rem; margin-bottom: 2rem;">
+                <button class="export-option" onclick="exportAllHistory()">
+                    <i class="fas fa-history"></i>
+                    <div>
+                        <strong>Export History</strong>
+                        <small>Export all generated QR codes as CSV</small>
+                    </div>
+                </button>
+                <button class="export-option" onclick="exportTemplates()">
+                    <i class="fas fa-th-large"></i>
+                    <div>
+                        <strong>Export Templates</strong>
+                        <small>Save your favorite templates</small>
+                    </div>
+                </button>
+                <button class="export-option" onclick="exportSettings()">
+                    <i class="fas fa-cog"></i>
+                    <div>
+                        <strong>Export Settings</strong>
+                        <small>Backup your configuration</small>
+                    </div>
+                </button>
+            </div>
+            
+            <button class="btn-secondary" onclick="closeExportModal()" style="width: 100%;">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Batch Progress Modal -->
+    <div id="batch-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="spinner"></div>
+            <p style="margin-top: 1.5rem; font-size: 1.1rem;">Generating batch QR codes...</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="batch-progress"></div>
+            </div>
+            <p id="batch-status" style="color: #94a3b8; font-size: 0.9rem; margin-top: 0.5rem;">Processing...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
